@@ -1,0 +1,38 @@
+======================================================================
+WEEK 02 - OUTLIER ANALYSIS (REPLACING 5.0 WITH 25.0)
+======================================================================
+
+Original study_hours : [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+Modified study_hours : [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 25.0]
+
+[Original Study Hours] (n = 8)
+  Mean                           : 2.812500
+  Median                         : 2.750000
+  Population Variance (ddof=0)   : 1.558594
+  Sample Variance (ddof=1)       : 1.781250
+  Population Std Dev (ddof=0)    : 1.248437
+  Sample Std Dev (ddof=1)        : 1.334635
+
+[Modified Study Hours (Outlier = 25.0)] (n = 8)
+  Mean                           : 5.312500
+  Median                         : 2.750000
+  Population Variance (ddof=0)   : 56.246094
+  Sample Variance (ddof=1)       : 64.281250
+  Population Std Dev (ddof=0)    : 7.499740
+  Sample Std Dev (ddof=1)        : 8.017559
+
+--- COMPARISON & INTERPRETATION ---
+  Mean change               : 2.812500 -> 5.312500 (+2.500000)
+  Median change             : 2.750000 -> 2.750000 (change = 0.000000)
+  Population Variance change: 1.558594 -> 56.246094 (36.09x)
+  Population Std Dev change : 1.248437 -> 7.499740 (6.01x)
+
+Explanation:
+  1. Mean is sensitive to extreme values because every value enters the sum.
+     Increasing one observation by +20 hours raises the mean by 20/8 = 2.5 hours.
+  2. Variance and standard deviation depend on SQUARED deviations from the mean.
+     Squaring the large deviation of 25.0 inflates variance dramatically.
+  3. Median depends only on the middle rank(s) (average of 4th and 5th values,
+     2.5 and 3.0), so replacing the largest element does not move the median.
+  4. Domain check: 25.0 daily study hours is physically impossible (a day has
+     24 hours), indicating either a data-entry error or a unit mismatch.

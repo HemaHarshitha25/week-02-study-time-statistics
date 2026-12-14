@@ -1,0 +1,55 @@
+======================================================================
+WEEK 02 - GRADIENT DESCENT LINEAR REGRESSION COMPARISON
+======================================================================
+
+Model: y_pred = w * x + b
+Loss : MSE = mean((y - y_pred) ** 2)
+Shared setup: initial_w=0.0, initial_b=0.0, iterations=500, n=8
+
+--- Learning Rate = 0.01 ---
+  Initial Loss (iter 0) : 4417.750000
+  Final Weight (w)      : 13.635814
+  Final Bias (b)        : 25.560551
+  Final Loss            : 7.359394
+  Step 0 Gradients      : dw=-401.500000, db=-129.500000
+  After Step 0 Update   : w=4.015000, b=1.295000
+  Sample Loss Trajectory (iteration: loss):
+    iter   0: 4417.750000
+    iter   1: 2821.587171
+    iter   2: 1815.975186
+    iter   5: 531.238407
+    iter  10: 143.192732
+    iter  50: 79.626974
+    iter 100: 59.424031
+    iter 250: 25.314647
+    iter 499: 7.359394
+
+--- Learning Rate = 0.1 ---
+  Initial Loss (iter 0) : 4417.750000
+  Final Weight (w)      : -465633517897550.500000
+  Final Bias (b)        : -140549247447944.046875
+  Final Loss            : 2157911902446382428858404044800.000000
+  Step 0 Gradients      : dw=-401.500000, db=-129.500000
+  After Step 0 Update   : w=40.150000, b=12.950000
+  Sample Loss Trajectory (iteration: loss):
+    iter   0: 4417.750000
+    iter   1: 4976.717109
+    iter   2: 5610.160023
+    iter   5: 8060.827062
+    iter  10: 14836.946463
+    iter  50: 2041060.570679
+    iter 100: 966390708.949653
+    iter 250: 102576492490191952.000000
+    iter 499: 2157911902446382428858404044800.000000
+
+--- CONVERGENCE & STABILITY COMPARISON ---
+  1. Learning rate = 0.01 converges smoothly: MSE drops monotonically from
+     4417.750000 to 7.359394, learning
+     w=13.635814 and b=25.560551.
+  2. Learning rate = 0.1 is UNSTABLE (divergent) on unscaled study_hours:
+     MSE grows from 4417.750000 to 2.157912e+30.
+  3. Why: For this 2-parameter MSE quadratic surface, the maximum Hessian
+     eigenvalue is ~20.635, giving a theoretical stability ceiling of
+     lr_max = 2 / lambda_max ≈ 0.0969. Because 0.1 > 0.0969, each step
+     overshoots the minimum with growing oscillation.
+  4. Conclusion: Learning rate 0.01 performs strictly better on this dataset.

@@ -1,0 +1,41 @@
+======================================================================
+WEEK 02 - AUTOMATED TEST REPORT (TC01-TC06)
+======================================================================
+Summary: 6/6 tests PASSED
+
+Test Case ID   : TC01
+Input          : study_hours=[1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+Expected Result: mean=2.8125, median=2.7500, pop_var=1.558594, sample_var=1.781250, pop_std=1.248437, sample_std=1.334635
+Actual Result  : mean=2.8125, median=2.7500, pop_var=1.558594, sample_var=1.781250, pop_std=1.248437, sample_std=1.334635
+Status         : PASS
+----------------------------------------------------------------------
+Test Case ID   : TC02
+Input          : outlier_hours=[1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 25.0]
+Expected Result: mean=5.3125 (> 2.8125), pop_var=56.246094 (> 1.558594), median=2.7500 (unchanged)
+Actual Result  : mean=5.3125, pop_var=56.246094, median=2.7500
+Status         : PASS
+----------------------------------------------------------------------
+Test Case ID   : TC03
+Input          : constant_vector=[5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0] vs quiz_marks
+Expected Result: pop_std=0.0, correlation=None (Undefined, no crash)
+Actual Result  : pop_std=0.000000, correlation=None (Undefined (zero standard deviation in at least one input vector))
+Status         : PASS
+----------------------------------------------------------------------
+Test Case ID   : TC04
+Input          : A=[2.0, 3.0, 4.0], B=[5.0, 6.0, 7.0]
+Expected Result: 56.000000
+Actual Result  : 56.000000
+Status         : PASS
+----------------------------------------------------------------------
+Test Case ID   : TC05
+Input          : w0=0.0, b0=0.0, lr=0.01 on (study_hours, quiz_marks)
+Expected Result: dw=-401.500000, db=-129.500000, w1=4.015000, b1=1.295000
+Actual Result  : dw=-401.500000, db=-129.500000, w1=4.015000, b1=1.295000
+Status         : PASS
+----------------------------------------------------------------------
+Test Case ID   : TC06
+Input          : lr=0.01 vs lr=0.1 over 500 iterations (w0=0, b0=0)
+Expected Result: lr=0.01 monotonically decreases loss; lr=0.1 diverges (final_loss > initial_loss)
+Actual Result  : lr=0.01: 4417.7500 -> 7.3594; lr=0.1: 4417.7500 -> 2.1579e+30
+Status         : PASS
+----------------------------------------------------------------------

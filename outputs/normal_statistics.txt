@@ -1,0 +1,59 @@
+======================================================================
+WEEK 02 - NORMAL DATASET DESCRIPTIVE STATISTICS, DOT PRODUCT & CORRELATION
+======================================================================
+
+Dataset (8 fictional, self-created observations):
+  study_hours = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+  quiz_marks  = [42.0, 48.0, 55.0, 62.0, 68.0, 74.0, 81.0, 88.0]
+
+--- TASK 1: DESCRIPTIVE STATISTICS ---
+Convention Note:
+  - Population variance / std dev use ddof=0 (denominator n).
+  - Sample variance / std dev use ddof=1 (denominator n - 1).
+
+[Study Hours] (n = 8)
+  Mean                           : 2.812500
+  Median                         : 2.750000
+  Population Variance (ddof=0)   : 1.558594
+  Sample Variance (ddof=1)       : 1.781250
+  Population Std Dev (ddof=0)    : 1.248437
+  Sample Std Dev (ddof=1)        : 1.334635
+
+[Quiz Marks] (n = 8)
+  Mean                           : 64.750000
+  Median                         : 65.000000
+  Population Variance (ddof=0)   : 225.187500
+  Sample Variance (ddof=1)       : 257.357143
+  Population Std Dev (ddof=0)    : 15.006249
+  Sample Std Dev (ddof=1)        : 16.042355
+
+--- TASK 2: DOT PRODUCT ---
+  Vector A: [2.0, 3.0, 4.0]
+  Vector B: [5.0, 6.0, 7.0]
+  Step-by-step calculation: (2 * 5) + (3 * 6) + (4 * 7) = 10 + 18 + 28 = 56
+  NumPy np.dot(A, B) result: 56.000000
+  Manual verification match: True
+
+--- TASK 3: COVARIANCE AND PEARSON CORRELATION ---
+  Population Covariance (ddof=0): 18.640625
+  Population Covariance Matrix (ddof=0):
+[[  1.558594  18.640625]
+ [ 18.640625 225.1875  ]]
+
+  Sample Covariance (ddof=1)    : 21.303571
+  Sample Covariance Matrix (ddof=1):
+[[  1.78125   21.303571]
+ [ 21.303571 257.357143]]
+
+  Pearson Correlation (r)       : 0.994997 (Defined)
+  Relationship Interpretation:
+    In this synthetic dataset, study_hours and quiz_marks show a very strong
+    positive linear association (r close to +1). Higher study hours tend to
+    co-occur with higher quiz marks in these observations.
+    IMPORTANT: Correlation measures linear association only and does NOT
+    establish causation.
+
+  Zero-Variance Edge Case Check (Constant Vector):
+    constant_vector = [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]
+    Population Std Dev: 0.000000
+    Correlation result: None | Status: Undefined (zero standard deviation in at least one input vector)
